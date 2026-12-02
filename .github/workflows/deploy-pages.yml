@@ -74,16 +74,17 @@ jobs:
           # crawler resources are never lost by a framework/public-dir change.
           mkdir -p pages-artifact/.well-known
           cp public/.well-known/security.txt pages-artifact/.well-known/security.txt
-          for file in robots.txt sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-images.xml sitemap-videos.xml llms.txt llms-full.txt humans.txt security.txt site.webmanifest browserconfig.xml favicon.ico apple-touch-icon.png surya-brand-icon.png surya-favicon-48.png surya-favicon-96.png surya-favicon-192.png surya-favicon-512.png surya-maskable-512.png; do
+          for file in robots.txt sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-images.xml sitemap-videos.xml llms.txt llms-full.txt humans.txt security.txt site.webmanifest browserconfig.xml favicon.ico favicon-v51.ico apple-touch-icon-v51.png surya-favicon-v51-16.png surya-favicon-v51-32.png surya-favicon-v51-48.png surya-favicon-v51-96.png surya-favicon-v51-192.png surya-favicon-v51-512.png surya-maskable-v51-512.png; do
             cp "public/$file" "pages-artifact/$file"
           done
 
           # Production-critical discovery and brand assets must ship with every deployment.
           test -f pages-artifact/favicon.ico
-          test -f pages-artifact/surya-brand-icon.png
-          test -f pages-artifact/images/surya-brand-mark-128.png
-          test -f pages-artifact/images/surya-brand-mark-512.png
-          test -f pages-artifact/surya-favicon-48.png
+          test -f pages-artifact/favicon-v51.ico
+          test -f pages-artifact/surya-favicon-v51-96.png
+          test -f pages-artifact/images/surya-company-logo-v51-128.png
+          test -f pages-artifact/images/surya-company-logo-v51-512.png
+          test -f pages-artifact/surya-favicon-v51-48.png
           test -f pages-artifact/robots.txt
           test -f pages-artifact/sitemap.xml
           test -f pages-artifact/sitemap-pages.xml
