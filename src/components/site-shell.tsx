@@ -23,8 +23,11 @@ export function SiteHeader() {
         <Link to="/" className="site-brand" aria-label="Surya Survey Solutions home">
           <span className="site-brand-logo">
             <img
-              src={`${base}images/surya-logo-mark.png`}
+              src={`${base}images/surya-brand-mark-128.png`}
               alt="Surya Survey Solutions official logo"
+              width={128}
+              height={128}
+              decoding="async"
             />
           </span>
           <span className="site-brand-copy">
@@ -88,7 +91,7 @@ export function SiteFooter() {
       <div className="page-wrap site-footer-grid grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="mb-5 flex items-center gap-4">
-            <img src={`${base}images/surya-logo-mark.png`} alt="Surya Survey Solutions logo" className="site-footer-logo h-24 w-24 rounded-full object-cover object-top" />
+            <img src={`${base}images/surya-brand-mark-128.png`} alt="Surya Survey Solutions logo" className="site-footer-logo h-24 w-24 rounded-full object-cover object-top" />
             <div>
               <strong className="text-sm leading-5">SURYA SURVEY<br />SOLUTIONS</strong>
               <span className="mt-2 block text-[10px] uppercase tracking-[0.12em] text-white/50">Since 2019</span>

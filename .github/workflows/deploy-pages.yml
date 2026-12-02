@@ -32,7 +32,7 @@ jobs:
       - name: Block critical dependency vulnerabilities
         run: npm audit --audit-level=critical
 
-      - name: Build V49 production for custom-domain GitHub Pages
+      - name: Build V50 performance and SEO production for custom-domain GitHub Pages
         run: npm run build
         env:
           SITE_BASE_PATH: /
@@ -74,12 +74,15 @@ jobs:
           # crawler resources are never lost by a framework/public-dir change.
           mkdir -p pages-artifact/.well-known
           cp public/.well-known/security.txt pages-artifact/.well-known/security.txt
-          for file in robots.txt sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-images.xml sitemap-videos.xml llms.txt llms-full.txt humans.txt security.txt site.webmanifest browserconfig.xml favicon.ico apple-touch-icon.png surya-favicon-48.png surya-favicon-96.png surya-favicon-192.png surya-favicon-512.png surya-maskable-512.png; do
+          for file in robots.txt sitemap.xml sitemap-index.xml sitemap-pages.xml sitemap-images.xml sitemap-videos.xml llms.txt llms-full.txt humans.txt security.txt site.webmanifest browserconfig.xml favicon.ico apple-touch-icon.png surya-brand-icon.png surya-favicon-48.png surya-favicon-96.png surya-favicon-192.png surya-favicon-512.png surya-maskable-512.png; do
             cp "public/$file" "pages-artifact/$file"
           done
 
           # Production-critical discovery and brand assets must ship with every deployment.
           test -f pages-artifact/favicon.ico
+          test -f pages-artifact/surya-brand-icon.png
+          test -f pages-artifact/images/surya-brand-mark-128.png
+          test -f pages-artifact/images/surya-brand-mark-512.png
           test -f pages-artifact/surya-favicon-48.png
           test -f pages-artifact/robots.txt
           test -f pages-artifact/sitemap.xml

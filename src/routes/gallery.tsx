@@ -48,7 +48,7 @@ function GalleryPage() {
               disablePictureInPicture
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               poster={video.poster}
               draggable={false}
               onContextMenu={blockMediaContextMenu}

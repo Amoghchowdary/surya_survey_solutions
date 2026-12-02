@@ -40,7 +40,7 @@ function MediaTile({ media, project, index }: { media: ProjectMedia; project: Pr
             disablePictureInPicture
             muted
             playsInline
-            preload="metadata"
+            preload="none"
             poster={media.poster}
             aria-label={`${project.title} field video ${displayNumber}`}
             onContextMenu={blockMediaContextMenu}

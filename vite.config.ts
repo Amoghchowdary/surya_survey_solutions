@@ -23,6 +23,10 @@ export default defineConfig({
         },
       },
       prerender: {
+        enabled: true,
+        autoStaticPathsDiscovery: true,
+        crawlLinks: true,
+        retryCount: 2,
         failOnError: true,
       },
     }),

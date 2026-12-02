@@ -44,7 +44,10 @@ function AutoImageCarousel({ title, subtitle, images, delayOffset = 0 }: { title
             key={src}
             src={src}
             alt={`${title} - image ${index + 1}`}
-            loading={index === 0 ? "eager" : "lazy"}
+            loading="lazy"
+            decoding="async"
+            width={1600}
+            height={1200}
             className={index === active ? "equipment-carousel-image is-active" : "equipment-carousel-image"}
           />
         ))}

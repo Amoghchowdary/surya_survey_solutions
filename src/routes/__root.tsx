@@ -109,9 +109,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon", sizes: "any" },
-      { rel: "icon", href: "/surya-favicon-48.png", type: "image/png", sizes: "48x48" },
-      { rel: "icon", href: "/surya-favicon-96.png", type: "image/png", sizes: "96x96" },
+      { rel: "icon", href: "/surya-brand-icon.png", type: "image/png", sizes: "96x96" },
+      { rel: "shortcut icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "describedby", href: "/llms.txt", type: "text/markdown" },
@@ -127,13 +126,13 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
       <head>
+        <HeadContent />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9D7NMCG" />
         <script
           dangerouslySetInnerHTML={{
             __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
           }}
         />
-        <HeadContent />
       </head>
       <body>
         {children}

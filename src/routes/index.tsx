@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ClientLogoMarquee, CtaBand, ProjectCard, SectionHeading, Stats } from "@/components/site-components";
 import { EquipmentCarousels } from "@/components/equipment-carousels";
+import { LazyAutoplayVideo } from "@/components/lazy-autoplay-video";
 import { images, projects, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -34,7 +35,11 @@ export const Route = createFileRoute("/")({
       { property: "og:image:alt", content: "Surya Survey Solutions civil engineering surveying fieldwork" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.suryasurveysolutions.in/" }],
+    links: [
+      { rel: "canonical", href: "https://www.suryasurveysolutions.in/" },
+      { rel: "preload", href: "/images/survey-hero-1920.webp", as: "image", type: "image/webp", media: "(min-width: 768px)", fetchPriority: "high" },
+      { rel: "preload", href: "/images/survey-hero-mobile-stage.webp", as: "image", type: "image/webp", media: "(max-width: 767px)", fetchPriority: "high" },
+    ],
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -43,7 +48,8 @@ export const Route = createFileRoute("/")({
         "@id": "https://www.suryasurveysolutions.in/#organization",
         name: "Surya Survey Solutions",
         url: "https://www.suryasurveysolutions.in/",
-        logo: "https://www.suryasurveysolutions.in/images/surya-logo-mark.png",
+        logo: "https://www.suryasurveysolutions.in/images/surya-brand-mark-512.png",
+        image: "https://www.suryasurveysolutions.in/images/surya-brand-mark-512.png",
         description: "Land and civil engineering surveying services including topographical, Total Station, DGPS/GNSS, drone, boundary, construction layout, as-built and infrastructure surveys.",
         telephone: "7036892959",
         email: "suryamovva@gmail.com",
@@ -103,14 +109,14 @@ function HomePage() {
     <>
       <section className="home-hero" aria-labelledby="home-hero-title">
         <picture className="home-hero-picture" aria-hidden="true">
-          <source media="(max-width: 767px)" srcSet={`${base}images/survey-hero-mobile-v12.webp`} type="image/webp" />
-          <source media="(max-width: 1199px)" srcSet={`${base}images/survey-hero-tablet.webp`} type="image/webp" />
+          <source media="(min-width: 768px) and (max-width: 1199px)" srcSet={`${base}images/survey-hero-tablet.webp`} type="image/webp" />
           <source
-            srcSet={`${base}images/survey-hero-1920.webp 1920w, ${base}images/survey-hero-2560.webp 2560w, ${base}images/survey-hero-4k.webp 3840w, ${base}images/survey-hero-8k.webp 7680w`}
+            media="(min-width: 1200px)"
+            srcSet={`${base}images/survey-hero-1920.webp 1920w, ${base}images/survey-hero-2560.webp 2560w`}
             sizes="100vw"
             type="image/webp"
           />
-          <img src={`${base}images/survey-hero-4k.webp`} alt="" width={3840} height={2160} fetchPriority="high" className="home-hero-media" />
+          <img src={`${base}images/survey-hero-mobile-stage.webp`} alt="" width={900} height={1125} loading="eager" fetchPriority="high" className="home-hero-media" />
         </picture>
         <div className="home-hero-overlay" aria-hidden="true" />
         <div className="home-hero-bottom-shade" aria-hidden="true" />
@@ -131,7 +137,7 @@ function HomePage() {
           </div>
 
           <div className="home-hero-mobile-stage" aria-hidden="true">
-            <img src={`${base}images/survey-hero-mobile-stage.webp`} alt="" width={1600} height={2000} />
+            <img src={`${base}images/survey-hero-mobile-stage.webp`} alt="" width={900} height={1125} loading="eager" fetchPriority="high" />
           </div>
 
           <div className="home-hero-benefits" aria-label="Surya Survey Solutions strengths">
@@ -159,16 +165,11 @@ function HomePage() {
             <Button asChild className="mt-8 bg-[#071d2f] text-white hover:bg-[#0b2d48]" size="lg"><Link to="/about">About Surya Survey Solutions <ArrowRight /></Link></Button>
           </div>
           <div className="relative overflow-hidden bg-[#071d2f]">
-            <video
+            <LazyAutoplayVideo
               className="aspect-[4/3] w-full object-cover"
               src={`${base}videos/drone-surveying-home-v32.mp4`}
               poster={`${base}videos/drone-surveying-home-v32.jpg`}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-label="Drone surveying field operations by Surya Survey Solutions"
+              ariaLabel="Drone surveying field operations by Surya Survey Solutions"
             />
           </div>
         </div>
@@ -199,7 +200,7 @@ function HomePage() {
 
       <section className="section-pad bg-background">
         <div className="page-wrap technology-grid grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="overflow-hidden"><img src={images.equipmentImage} alt="Total Station, GNSS receiver and auto level used for civil surveying" width={1408} height={1008} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" /></div>
+          <div className="overflow-hidden"><img src={images.equipmentImage} alt="Total Station, GNSS receiver and auto level used for civil surveying" width={1408} height={1008} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" /></div>
           <div>
             <SectionHeading eyebrow="Technology & equipment" title="Precision Powered by Modern Surveying Technology" />
             <p className="mt-6 leading-7 text-muted-foreground">Survey methodology and equipment are selected to suit each site and the accuracy appropriate to project requirements.</p>

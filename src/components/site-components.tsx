@@ -43,7 +43,8 @@ export function ClientLogoMarquee() {
           alt={copy === 0 ? logo.alt : ""}
           width={240}
           height={110}
-          loading={copy === 0 ? "eager" : "lazy"}
+          loading="lazy"
+          decoding="async"
         />
         <span className="client-logo-name">{logo.name}</span>
       </a>
@@ -86,6 +87,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen?: (p
           width={1600}
           height={1200}
           loading="lazy"
+          decoding="async"
           draggable={false}
           onContextMenu={blockMediaContextMenu}
           onDragStart={blockMediaDrag}
