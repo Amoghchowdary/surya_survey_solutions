@@ -32,7 +32,7 @@ jobs:
       - name: Block critical dependency vulnerabilities
         run: npm audit --audit-level=critical
 
-      - name: Build V48 production for custom-domain GitHub Pages
+      - name: Build V49 production for custom-domain GitHub Pages
         run: npm run build
         env:
           SITE_BASE_PATH: /
@@ -90,6 +90,7 @@ jobs:
           test -f pages-artifact/llms-full.txt
           test -f pages-artifact/.well-known/security.txt
           test "$(tr -d '\r\n' < pages-artifact/CNAME)" = "www.suryasurveysolutions.in"
+          grep -q "GTM-T9D7NMCG" pages-artifact/index.html
 
           echo "Prepared artifact:"
           find pages-artifact -maxdepth 2 -type f | sort | head -80
