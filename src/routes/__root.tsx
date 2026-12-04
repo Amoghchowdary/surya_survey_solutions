@@ -130,7 +130,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en-IN">
       <head>
         <HeadContent />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9D7NMCG" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P227FK2N" />
         <script
           dangerouslySetInnerHTML={{
             __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
