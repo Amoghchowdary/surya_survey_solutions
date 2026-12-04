@@ -96,6 +96,8 @@ jobs:
           test "$(tr -d '\r\n' < pages-artifact/CNAME)" = "www.suryasurveysolutions.in"
           grep -q "GTM-P227FK2N" pages-artifact/index.html
           ! grep -q "GTM-T9D7NMCG" pages-artifact/index.html
+          grep -q "znosxuzf2f" pages-artifact/index.html
+          grep -q "www.clarity.ms/tag/" pages-artifact/index.html
 
           echo "Prepared artifact:"
           find pages-artifact -maxdepth 2 -type f | sort | head -80
